@@ -12,8 +12,20 @@ as a library for OpenHarmony tooling — never this pack. Its appearance and
 permission baselines are the source of truth; this template intentionally
 defers to them and is expected to lag behind.
 
-Known, accepted drift (re-verified 2026-11-16 against
-`crates/tauri-cli/templates/mobile/open-harmony/` in the tauri repository):
+Per-form `requestPermissions` configuration (`bundle.openHarmony
+.requestPermissions` in `tauri.conf.json`) is a tauri-cli-path feature:
+the standalone `cargo-mobile2` init/build never reads `tauri.conf.json`,
+so this pack's `module.json5` permission blocks are the only lever here.
+The per-form split and its semantics (each form replaces its own
+baseline; the legacy single list is rejected) are documented in the
+tauri-cli pack README, `crates/tauri-cli/templates/mobile/open-harmony/
+README.md` in the tauri repository.
+
+Known, accepted drift (re-verified 2026-11-27 against
+`crates/tauri-cli/templates/mobile/open-harmony/` in the tauri repository,
+at Eulogizethesun/tauri #262's head `936c50bac` — the audit point; the
+PR head has since advanced past the 2026-11-30 review wave, which touches
+no template file, so the audited surface is unchanged):
 
 - Base class: `EntryAbility.ets` here extends `RustAbility`, which
   `@ohos-rs/ability` renamed to `NativeAbility` in March 2026 — the current
@@ -72,8 +84,21 @@ Known, accepted drift (re-verified 2026-11-16 against
 
 This list documents the drift; it does not change any template file —
 closing the gap means synchronizing the templates, which stays deferred.
-Apart from the two pack READMEs themselves (which differ by design),
-every file not listed above is byte-identical between the packs.
+Exact accounting (re-verified 2026-11-27 as a git-blob comparison of this
+pack against the tauri-cli pack, both pack READMEs excluded): this pack
+carries 60 files, the tauri-cli pack 61; of the 58 files present on both
+sides, 41 are byte-identical and 17 differ — every differing pair is
+covered by a bullet above — and the rest are one-sided: 2 only here (the
+raw `EntryAbility.ets` in both entry forms, covered by the base-class
+bullet) and 3 only in the tauri-cli pack (`EntryAbility.ets.hbs` in both
+entry forms plus `EntryAbilityStage.ets`, covered by the base-class and
+launch-type bullets). No file outside this list differs. Note for anyone
+re-checking from an older checkout: the demo resource
+`entry_*/src/main/resources/base/element/float.json` is
+sometimes flagged as missing drift, but both packs deleted
+it in the twin #227 placeholder-page commits (`fd46470`
+here, `a4c91f00d` in tauri) — it exists on neither side and
+has no drift entry.
 
 Aligning the two templates is tracked in the tauri repository
 (Eulogizethesun/tauri): #230 tracks this drift — #224's appearance rework
