@@ -12,14 +12,16 @@ as a library for OpenHarmony tooling — never this pack. Its appearance and
 permission baselines are the source of truth; this template intentionally
 defers to them and is expected to lag behind.
 
-Per-form `requestPermissions` configuration (`bundle.openHarmony
-.requestPermissions` in `tauri.conf.json`) is a tauri-cli-path feature:
+Per-form `requestPermissions` configuration
+(`bundle.openHarmony.requestPermissions` in `tauri.conf.json`) is a
+tauri-cli-path feature:
 the standalone `cargo-mobile2` init/build never reads `tauri.conf.json`,
 so this pack's `module.json5` permission blocks are the only lever here.
 The per-form split and its semantics (each form replaces its own
 baseline; the legacy single list is rejected) are documented in the
-tauri-cli pack README, `crates/tauri-cli/templates/mobile/open-harmony/
-README.md` in the tauri repository.
+tauri-cli pack README,
+`crates/tauri-cli/templates/mobile/open-harmony/README.md` in the tauri
+repository.
 
 Known, accepted drift (re-verified 2026-11-27 against
 `crates/tauri-cli/templates/mobile/open-harmony/` in the tauri repository,
