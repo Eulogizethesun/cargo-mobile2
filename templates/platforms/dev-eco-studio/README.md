@@ -17,11 +17,14 @@ Per-form `requestPermissions` configuration
 tauri-cli-path feature:
 the standalone `cargo-mobile2` init/build never reads `tauri.conf.json`,
 so this pack's `module.json5` permission blocks are the only lever here.
-The per-form split and its semantics (each form replaces its own
-baseline; the legacy single list is rejected) are documented in the
-tauri-cli pack README,
-`crates/tauri-cli/templates/mobile/open-harmony/README.md` in the tauri
-repository.
+The per-form split and its semantics are documented in the tauri-cli
+pack README, `crates/tauri-cli/templates/mobile/open-harmony/README.md`
+in the tauri repository: each configured form's list replaces that
+form's scaffold baseline wholesale, an omitted form key keeps that
+form's block untouched, and an empty array deletes that form's block.
+A bare array (the legacy single list) is not accepted at all — the
+config schema rejects it, `crates/tauri-utils/src/config.rs` in the
+tauri repository, with explicit per-form guidance.
 
 Known, accepted drift (re-verified 2026-11-27 against
 `crates/tauri-cli/templates/mobile/open-harmony/` in the tauri repository,
